@@ -1,0 +1,38 @@
+body {
+    background-color: rgb(255, 255, 255);
+    margin: 0;
+    background-image: url("123.gif");
+    background-repeat: no-repeat;
+   
+    
+    
+    
+    
+
+  }
+  
+  h1 {
+    color: white;
+    text-align: center;
+    
+  }
+  
+  a:hover{
+    color: blanchedalmond;
+  }
+
+  nav{
+    text-align: right;
+    margin-top: -5px;
+    
+  
+  }
+  h2{
+    color:aqua;
+    text-align: center;
+  }
+
+  p {
+    font-family: verdana;
+    font-size: 20px;
+  }

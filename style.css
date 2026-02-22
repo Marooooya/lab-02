@@ -172,3 +172,12 @@ body {
   animation-delay: 0.2s;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 8rem;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  padding-top: 8rem;
+}

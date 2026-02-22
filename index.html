@@ -1,64 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JOHN ROMAR D. PARDO</title>
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="manifest" href="/site.webmanifest">
-  
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JOHN ROMAR D. PARDO</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 8rem;
+}
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* ===== FADE IN ANIMATION ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== FLOAT ANIMATION (Hero Image) ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+.float-animation {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ===== GRADIENT TEXT EFFECT ===== */
+.gradient-text {
+  background: linear-gradient(to right, #7f1d1d, #dc2626);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== CARD HOVER GLOW ===== */
+.card-hover:hover {
+  box-shadow: 0 20px 40px rgba(127, 29, 29, 0.2);
+  transform: translateY(-10px) scale(1.03);
+  transition: all 0.4s ease;
+}
+</style>
 </head>
-<body>
 
- <header class="hero">
+<body class="bg-white text-red-900">
 
-  <!-- NAV -->
-  <nav class="nav">
-    <div class="nav-left">
-      <a href="#">PORTFOLIO</a>
-      <a href="#">ABOUT</a>
-      
-    </div>
-    <div id="loader">
-  <div class="spinner"></div>
-</div>
+<!-- NAVBAR -->
+<header class="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-red-100 z-50">
+  <div class="max-w-7xl mx-auto px-6 md:px-16 py-6 flex justify-between items-center">
+    
+    <img src="LOGO.png" alt="JRP Logo" class="h-14">
 
-    <div class="nav-center">*</div>
+    <nav class="hidden md:flex gap-10 text-sm text-red-700">
+      <a href="#home" class="hover:text-red-900 transition">Home</a>
+      <a href="#about" class="hover:text-red-900 transition">About</a>
+      <a href="#projects" class="hover:text-red-900 transition">Projects</a>
+      <a href="#contact" class="hover:text-red-900 transition">Contact</a>
+    </nav>
 
-    <div class="nav-right">
-      <a href="#">JOURNAL</a>
-      <a href="#">CONTACT</a>
-    </div>
-  </nav>
+    <a href="#contact" class="bg-red-900 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-red-800 transition">
+      Hire Me
+    </a>
 
-  <!-- MAIN HERO -->
-  <div class="hero-main">
-    <div class="hero-content">
-      <h1>JOHN ROMAR D. PARDO</h1>
-      <p>
-        Web Developer <br>
-        Building the web, one line at a time.
-      </p>
-      <a href="#" class="btn">View My Work →</a>
-    </div>
-
-    <div class="image-me"></div>
   </div>
-
-  <!-- FOOTER TEXT -->
-  <div class="hero-footer">
-    Capturing fleeting moments where light meets emotion
-  </div>
-
 </header>
 
-      
+<!-- HERO -->
+<section id="home" class="fade-in min-h-screen flex items-center pt-32">
+  <div class="max-w-7xl mx-auto px-6 md:px-16 flex flex-col md:flex-row items-center gap-16">
+
+    <div class="max-w-xl text-center md:text-left">
+      <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+        Hi, I'm <span class="gradient-text">Romar</span> 👋
+      </h1>
+
+      <p class="mt-6 text-red-700 text-lg leading-relaxed">
+        I'm a web developer who turns ideas into clean, user-friendly websites
+        while constantly refining my design and coding skills.
+      </p>
+
+      <a href="Romar-Pardo-CV.pdf" download
+         class="mt-8 inline-block bg-red-900 text-white px-6 py-3 rounded-full font-medium hover:bg-red-800 transition">
+        Download CV
+      </a>
+    </div>
+
+    <div class="relative">
+      <img src="111.jpg" alt="Romar"
+           class="float-animation w-72 md:w-96 rounded-3xl shadow-2xl object-cover">
+      <div class="absolute inset-0 rounded-3xl bg-red-400 blur-3xl opacity-20 -z-10"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="fade-in min-h-screen flex items-center bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6 md:px-16 flex flex-col md:flex-row items-center gap-16">
+
+    <div>
+      <img src="123.png"
+           alt="Romar Pardo"
+           class="w-64 h-64 object-cover rounded-full border-4 border-red-900">
+    </div>
+
+    <div class="max-w-xl text-center md:text-left">
+      <h2 class="text-4xl font-bold text-red-900 mb-6">About Me</h2>
+
+      <p class="text-red-700 mb-4">
+        Hi, I'm <span class="font-semibold">Romar Pardo</span>, a passionate
+        web developer specializing in building modern, responsive websites
+        with HTML, CSS, JavaScript, and more.
+      </p>
+
+      <p class="text-red-700 mb-6">
+        Highly organized, detail-oriented, and driven by creating clean code
+        and seamless user experiences.
+      </p>
+
+      <div class="flex flex-wrap justify-center md:justify-start gap-4">
+        <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-medium">💻 Web Development</span>
+        <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-medium">🎨 UI/UX Design</span>
+        <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-medium">⚡ Responsive Sites</span>
+        <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-medium">📁 Project Collaboration</span>
       </div>
     </div>
-  </header>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="fade-in bg-white py-20">
+  <div class="max-w-7xl mx-auto px-6 md:px-16">
+
+    <h2 class="text-4xl font-bold text-center mb-16">My Projects</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+      <div class="card-hover bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:scale-105 transition duration-300">
+        <img src="Car rental.jfif" class="w-full h-48 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">Car Rental System</h3>
+          <p class="text-red-700 mb-4">
+            Platform for managing vehicle rentals, reservations, payments,
+            and fleet tracking.
+          </p>
+          <a href="#" class="bg-red-900 text-white px-4 py-2 rounded-lg hover:bg-red-800 transition">
+            View Project
+          </a>
+        </div>
+      </div>
+
+      <div class="card-hover bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:scale-105 transition duration-300">
+        <img src="library.webp" class="w-full h-48 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">Library Management System</h3>
+          <p class="text-red-700 mb-4">
+            System to track books, borrowers, issuing, returns, and
+            fine management.
+          </p>
+          <a href="#" class="bg-red-900 text-white px-4 py-2 rounded-lg hover:bg-red-800 transition">
+            View Project
+          </a>
+        </div>
+      </div>
+
+      <div class="card-hover bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:scale-105 transition duration-300">
+        <img src="portfolio.png" class="w-full h-48 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">Personal Portfolio Website</h3>
+          <p class="text-red-700 mb-4">
+            Responsive one-page portfolio showcasing skills,
+            projects, and contact details.
+          </p>
+          <a href="#" class="bg-red-900 text-white px-4 py-2 rounded-lg hover:bg-red-800 transition">
+            View Project
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade-in bg-gray-50 py-20">
+  <div class="max-w-6xl mx-auto px-6 md:px-16 text-center">
+
+    <h2 class="text-4xl font-bold mb-12">Contact Me</h2>
+
+    <form class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-lg space-y-6">
+      
+      <input type="text" placeholder="Your Name"
+        class="w-full border border-red-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-900">
+
+      <input type="email" placeholder="Your Email"
+        class="w-full border border-red-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-900">
+
+      <textarea rows="5" placeholder="Your Message"
+        class="w-full border border-red-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-900"></textarea>
+
+      <button class="bg-red-900 text-white px-6 py-3 rounded-lg hover:bg-red-800 transition">
+        Send Message
+      </button>
+
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-red-900 text-white text-center py-6 mt-10">
+  <p>© 2026 Romar Pardo. All rights reserved.</p>
+</footer>
+
+<!-- SCROLL FADE SCRIPT -->
+<script>
+const fadeElements = document.querySelectorAll('.fade-in');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.2 });
+
+fadeElements.forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>

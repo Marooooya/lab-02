@@ -24,3 +24,24 @@ prevBtn.addEventListener("click", () => {
 });
 
 updateCarousel();
+
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("name").value,
+    contact: document.getElementById("contact").value,
+    email: document.getElementById("email").value,
+    message: document.getElementById("message").value
+  };
+
+  let submissions = JSON.parse(localStorage.getItem("contacts")) || [];
+  submissions.push(data);
+
+  localStorage.setItem("contacts", JSON.stringify(submissions));
+
+  alert("Saved!");
+  form.reset();
+});
